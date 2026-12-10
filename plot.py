@@ -25,7 +25,6 @@ def parse_config(s):
     # print(eval(s))
     return set(eval(s))
 
-
 def content_bbox(fig, pad=0.05):
     # Axes with axis("off") still span their whole grid cell in a tight bbox,
     # so only count what is drawn in them (legend, text boxes).
@@ -116,6 +115,15 @@ def plot_bag(bag_path, req_names, title, min_person_gap=1.0):
                 if not people_empty:
                     last_person_time = t_sec
                 prev_people_empty = people_empty
+
+    # CameraMotionAlignment is 0.0 when the camera is turned away from the
+    # direction of motion: the robot cannot check its distance to people, so
+    # MoveSafely is nullified (0).
+    req_values["U_distancing"] = []
+    for ms, cma in zip(req_values["MoveSafely"], req_values["CameraMotionAlignment"]):
+        blind = cma <= 0.0  # False for NaN
+        req_values["U_distancing"].append(0.0 if blind else ms)
+
     mapping_lines = [
         line
         for i, text in enumerate(config_change_labels, start=1)

@@ -8,7 +8,6 @@
           "ROS_DISTRO": "jazzy"
         }
   },
-  "onCreateCommand": "bash .devcontainer/setup.sh",
   "workspaceMount": "source=${localWorkspaceFolder}/,target=/workspace,type=bind",
   "workspaceFolder": "/workspace/.",
   "runArgs": [
