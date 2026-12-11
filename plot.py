@@ -124,11 +124,27 @@ def plot_bag(bag_path, req_names, title, min_person_gap=1.0):
         blind = cma <= 0.0  # False for NaN
         req_values["U_distancing"].append(0.0 if blind else ms)
 
+     translation_singular = {
+        "{'HigherVelocity'}" : "Maximum velocity set to increased",
+        "{'SocialLayer'}" : "Social costmap layer activated",
+        "{'MPPI_DIFF'}" : "Robot motion model set to differential drive",
+        "{'MPPI_OMNI'}" : "Robot motion model set to omnidirectional drive",
+        "{'DetectHumans'}" : "People detection activated",
+        "{'DefaultVelocity'}" : "Maximum velocity set to default"
+    }
+
+    translation_double = {
+        "{'HigherVelocity', 'DetectHumans'}" : translation_singular["{'HigherVelocity'}"] + " and " + translation_singular["{'DetectHumans'}"],
+        "{'DetectHumans', 'HigherVelocity'}" : translation_singular["{'HigherVelocity'}"] + " and " + translation_singular["{'DetectHumans'}"],
+    }
+
+    translation_double.update(translation_singular)
+
     mapping_lines = [
         line
-        for i, text in enumerate(config_change_labels, start=1)
+        for i, (t_change, text) in enumerate(zip(config_change_times, config_change_labels), start=1)
         for line in textwrap.wrap(
-            f"{i}: Select{text}", width=34, subsequent_indent="   "
+            f"{i}: {translation_double[text]} ({t_change:.1f} s)", width=34, subsequent_indent="   "
         )
     ]
     fig_height = max(5, 2 + 0.22 * len(mapping_lines))
@@ -155,9 +171,9 @@ def plot_bag(bag_path, req_names, title, min_person_gap=1.0):
 
     # Requirement lines, all sharing the /requirements timestamps
     paper_name = {
-        "MoveQuickly" : "MaxThroughput",
-        "CameraMotionAlignment": "CameraMotionAlignment",
-        "MoveSafely" : "SocialDistancing"
+        "MoveQuickly" : r"$\mathtt{MaxThroughput}$",
+        "CameraMotionAlignment": r"$\mathtt{CameraMotionAlignment}$",
+        "MoveSafely" : r"$\mathtt{SocialDistancing}$"
     }
     for name in req_names:
         ax.plot(req_times, req_values[name], label=paper_name[name])
