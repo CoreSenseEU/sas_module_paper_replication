@@ -35,11 +35,11 @@ REACTION_TIME = 'adaptation_reaction_time'
 REQUIREMENTS = {
     THRUSTER_AVAILABILITY: {
         'topic': '/requirements/thruster_availability/fulfillment',
-        'label': 'Thruster availability',
+        'label': r"$\mathtt{ThrusterAvailability}$",
     },
     SEARCH_FOOTPRINT: {
         'topic': '/requirements/search_footprint/fulfillment',
-        'label': 'Search footprint',
+        'label': r"$\mathtt{SearchFootprint}$",
     },
     REACTION_TIME: {
         'topic': '/requirements/adaptation_reaction_time/fulfillment',

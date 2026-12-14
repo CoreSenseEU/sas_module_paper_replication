@@ -1,5 +1,16 @@
 # Tactical Retreat Replication Package
-This is a replication package to refer to the data and plots for the tactical retreat paper.
+This is a replication package to refer to the data and recreat the plots for the tactical retreat paper.
+
+You can find the implementations used to create this data in the following repositories:
+
+[Metamodels](https://github.com/kas-lab/tactical_retreat_models/)
+
+[Knowledge Base](https://github.com/kas-lab/tactical_retreat_kb/)
+
+[Adaptation Engine](https://github.com/kas-lab/adapt_x/)
+
+[SUAVE Evaluation Implementation](https://github.com/kas-lab/suave_tactical_retreat)
+
 
 ## Getting the data (Git LFS)
 

@@ -124,7 +124,7 @@ def plot_bag(bag_path, req_names, title, min_person_gap=1.0):
         blind = cma <= 0.0  # False for NaN
         req_values["U_distancing"].append(0.0 if blind else ms)
 
-     translation_singular = {
+    translation_singular = {
         "{'HigherVelocity'}" : "Maximum velocity set to increased",
         "{'SocialLayer'}" : "Social costmap layer activated",
         "{'MPPI_DIFF'}" : "Robot motion model set to differential drive",
